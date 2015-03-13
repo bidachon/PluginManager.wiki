@@ -39,7 +39,7 @@ The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.htm
 
 <code snippet>
 
-## Defining your Plugin
+## Define your Plugin
 
 The Plugin itself must inherit IPluginLib as follow:
 
