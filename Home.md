@@ -17,6 +17,6 @@ A plug-in is simply a code library that...
  
  is linked/loaded at run-time. 
  exposes one or more C++ interfaces. We call them Extensions 
- requires zero or more C++ interfaces from other plug-ins. we call them Extension Points 
+ requires zero or more C++ interfaces from other plug-ins. we call them Dependencies 
 
-Plug-ins generally provide some kind of service, feature or function. They often depend on other plug-ins.
+Plug-ins generally provide some kind of service, feature or function. They often depend on other interfaces. Implementation of those interfaces are provided by other plug-ins.
