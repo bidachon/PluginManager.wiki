@@ -37,41 +37,19 @@ The list of plugin to be loaded is provided by a configuration file (.json file)
 Your interface must inherit from IPluginInterface and provide the following implementation for the id() and rttiMatch() method.
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
- class IGeneratorManager: public IPluginInterface
- {
- public:
-     virtual ~IGeneratorManager() {}
-     virtual QWidget* widget() = 0;
-     virtual InterfaceId id() const
-     {
-         return InterfaceId("IGeneratorManager");
-     }
-     virtual bool rttiMatch(const char *str) const
-     {
-       return (::strcmp(id().name().c_str(), str) == 0);
-     }
- };
+<code snippet>
 
- }
- }
-
- Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")
-
+## Defining your Plugin
 
 The Plugin itself must inherit IPluginLib as follow:
 
-`class NumberGeneratorPlugin : public QObject,  public plugin::StdPluginLib`
-`{`
-    `Q_OBJECT`
-    `Q_PLUGIN_METADATA(IID "IPluginLib")`
-    `Q_INTERFACES(plugin::interfaces::IPluginLib)`
-`public:`
-    `NumberGeneratorPlugin();`
-    `~NumberGeneratorPlugin();`
-    `virtual void connectExtension(QSharedPointer<plugin::interfaces::IPluginInterface> iface);`
-`private:`
-    `QSharedPointer<NumberGeneratorImpl> _numberGen;`
-`};`
+<code snippet>
 
+You must also declare:
+* your extensions (The Interfaces for which your plugin will provide an implementation
+* your dependencies (The interfaces that you plugin requires)
+
+There is a cardinality notion when it comes to defining dependencies. You can have a optional dependency (0..n), or a hard one (1..1), (2..3) etc.
+IT can also be unlimited, and in this case, the Plugin Manager will provide all the implementation of a given interface.
 
 _Note: It must also inherit QObject. I will try to move this dependency up the tree in order to simplify the plugin creation._
