@@ -37,32 +37,26 @@ The list of plugin to be loaded is provided by a configuration file (.json file)
 Your interface must inherit from IPluginInterface and provide the following implementation for the id() and rttiMatch() method.
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
-***
+ class IGeneratorManager: public IPluginInterface
+ {
+ public:
+     virtual ~IGeneratorManager() {}
+     virtual QWidget* widget() = 0;
+     virtual InterfaceId id() const
+     {``
+         return InterfaceId("IGeneratorManager");
+     }
+     virtual bool rttiMatch(const char *str) const
+     {
+       return (::strcmp(id().name().c_str(), str) == 0);
+     }
+ };
 
-> > class IGeneratorManager: public IPluginInterface
-> > {
-> > public:
-> >     virtual ~IGeneratorManager() {}
+ }
+ }
 
-> >     virtual QWidget* widget() = 0;
+ Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")
 
-> >     virtual InterfaceId id() const
-> >     {``
-> >         return InterfaceId("IGeneratorManager");
-> >     }
-
-> >     virtual bool rttiMatch(const char *str) const
-> >     {
-> >       return (::strcmp(id().name().c_str(), str) == 0);
-> >     }
-> > };
-
-> > }
-> > }
-
-> > Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")
-
-***
 
 The Plugin itself must inherit IPluginLib as follow:
 
