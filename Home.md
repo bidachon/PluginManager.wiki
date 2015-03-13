@@ -37,7 +37,8 @@ The list of plugin to be loaded is provided by a configuration file (.json file)
 Your interface must inherit from IPluginInterface and provide the following implementation for the id() and rttiMatch() method.
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
-`
+***
+
 class IGeneratorManager: public IPluginInterface
 {
 public:
@@ -60,4 +61,28 @@ public:
 }
 
 Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")
-`
+
+***
+
+The Plugin itself must inherit IPluginLib as follow:
+
+***
+
+class NumberGeneratorPlugin : public QObject,  public plugin::StdPluginLib
+{
+    Q_OBJECT
+    Q_PLUGIN_METADATA(IID "IPluginLib")
+    Q_INTERFACES(plugin::interfaces::IPluginLib)
+public:
+    NumberGeneratorPlugin();
+    ~NumberGeneratorPlugin();
+
+    virtual void connectExtension(QSharedPointer<plugin::interfaces::IPluginInterface> iface);
+
+private:
+    QSharedPointer<NumberGeneratorImpl> _numberGen;
+};
+
+***
+
+_Note: It must also inherit QObject. I will try to move this dependency up the tree in order to simplify the plugin creation._
