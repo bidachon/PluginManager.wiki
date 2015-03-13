@@ -22,3 +22,10 @@ A plug-in is simply a code library that...
 ![diagram](https://www.lucidchart.com/publicSegments/view/55030e9f-72e8-4fb3-8d88-02e20a00db37/image.png)
 
 Plug-ins generally provide some kind of service, feature or function. They often depend on other interfaces. Implementation of those interfaces are provided by other plug-ins.
+
+# Architecture
+
+The Plugin Manager loads all plugins (shared libraries) and connect the Extensions with the Dependencies.
+The list of plugin to be loaded is provided by a configuration file (.json file)
+
+![Plugin Manager class diagram](https://www.lucidchart.com/publicSegments/view/55030f99-7194-4b28-b211-636a0a00db37/image.png)
