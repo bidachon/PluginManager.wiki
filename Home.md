@@ -39,7 +39,26 @@ _note: make sur than you interface id is unique across all interfaces_
 
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
-<code snippet>
+```class INumberGenerator: public IPluginInterface
+{
+
+public:
+    virtual ~INumberGenerator() {}
+
+    virtual int number() = 0;
+
+    virtual InterfaceId id() const
+    {
+        return InterfaceId("INumberGenerator");
+    }
+
+    virtual bool rttiMatch(const char *str) const
+    {
+      return (::strcmp(id().name().c_str(), str) == 0);
+    }
+
+};```
+
 
 ## Define your Plugin
 
