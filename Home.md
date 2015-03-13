@@ -29,3 +29,30 @@ The Plugin Manager loads all plugins (shared libraries) and connect the Extensio
 The list of plugin to be loaded is provided by a configuration file (.json file)
 
 ![Plugin Manager class diagram](https://www.lucidchart.com/publicSegments/view/55030f99-7194-4b28-b211-636a0a00db37/image.png)
+
+# How To
+
+## Defining your Interface
+
+`class IGeneratorManager: public IPluginInterface
+{
+public:
+    virtual ~IGeneratorManager() {}
+
+    virtual QWidget* widget() = 0;
+
+    virtual InterfaceId id() const
+    {
+        return InterfaceId("IGeneratorManager");
+    }
+
+    virtual bool rttiMatch(const char *str) const
+    {
+      return (::strcmp(id().name().c_str(), str) == 0);
+    }
+};
+
+}
+}
+
+Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")`
