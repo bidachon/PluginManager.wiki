@@ -39,28 +39,28 @@ The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.htm
 
 ***
 
-`> > class IGeneratorManager: public IPluginInterface`
-`> > {`
-`> > public:`
-`> >     virtual ~IGeneratorManager() {}`
+> > class IGeneratorManager: public IPluginInterface
+> > {
+> > public:
+> >     virtual ~IGeneratorManager() {}
 
-`> >     virtual QWidget* widget() = 0;`
+> >     virtual QWidget* widget() = 0;
 
-`> >     virtual InterfaceId id() const`
-`> >     {`
-`> >         return InterfaceId("IGeneratorManager");`
-`> >     }`
+> >     virtual InterfaceId id() const
+> >     {``
+> >         return InterfaceId("IGeneratorManager");
+> >     }
 
-`> >     virtual bool rttiMatch(const char *str) const`
-`> >     {`
-`> >       return (::strcmp(id().name().c_str(), str) == 0);`
-`> >     }`
-`> > };`
+> >     virtual bool rttiMatch(const char *str) const
+> >     {
+> >       return (::strcmp(id().name().c_str(), str) == 0);
+> >     }
+> > };
 
-`> > }`
-`> > }`
+> > }
+> > }
 
-`> > Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")`
+> > Q_DECLARE_INTERFACE(plugin::interfaces::IGeneratorManager, "IGeneratorManager")
 
 ***
 
