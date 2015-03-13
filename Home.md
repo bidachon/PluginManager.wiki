@@ -43,7 +43,7 @@ The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.htm
      virtual ~IGeneratorManager() {}
      virtual QWidget* widget() = 0;
      virtual InterfaceId id() const
-     {``
+     {
          return InterfaceId("IGeneratorManager");
      }
      virtual bool rttiMatch(const char *str) const
@@ -68,9 +68,7 @@ The Plugin itself must inherit IPluginLib as follow:
 `public:`
     `NumberGeneratorPlugin();`
     `~NumberGeneratorPlugin();`
-
     `virtual void connectExtension(QSharedPointer<plugin::interfaces::IPluginInterface> iface);`
-
 `private:`
     `QSharedPointer<NumberGeneratorImpl> _numberGen;`
 `};`
