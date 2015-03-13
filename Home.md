@@ -41,22 +41,17 @@ The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.htm
 
 ```class INumberGenerator: public IPluginInterface
 {
-
 public:
     virtual ~INumberGenerator() {}
-
     virtual int number() = 0;
-
     virtual InterfaceId id() const
     {
         return InterfaceId("INumberGenerator");
     }
-
     virtual bool rttiMatch(const char *str) const
     {
       return (::strcmp(id().name().c_str(), str) == 0);
     }
-
 };```
 
 
