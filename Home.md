@@ -35,9 +35,7 @@ The list of plugin to be loaded is provided by a configuration file (.json file)
 ## Define your Interface
 
 Your interface must inherit IPluginInterface and provide an implementation for the id() and rttiMatch() method.
-_note: make sur than you interface id is unique across all interfaces_
-
-The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
+_note: make sure than you interface id is unique across all interfaces_
 
 ```c++
 class IGeneratorManager: public IPluginInterface
@@ -87,13 +85,46 @@ private:
 
 ## Define your Plugin
 
-The Plugin itself must inherit IPluginLib as follow:
+The Plugin itself must inherit IPluginLib.
 
-<code snippet>
+First, set your interface as a singleton:
+
+```c++
+static QSharedPointer<GeneratorManagerImpl> generatorManager()
+{
+  static QSharedPointer<GeneratorManagerImpl> theGeneratorManager;
+    if ( !theGeneratorManager ) {
+      theGeneratorManager.reset( new GeneratorManagerImpl() );
+    }
+  return theGeneratorManager;
+}
+```
 
 You must also declare:
 * your extensions (The Interfaces for which your plugin will provide an implementation
 * your dependencies (The interfaces that you plugin requires)
+
+```c++
+GeneratorManagerPlugin::GeneratorManagerPlugin()
+{
+    m_extensions.push_back(new plugin::Extension(generatorManager()));
+    m_dependencies.push_back(new plugin::Dependency(0,plugin::DEPENDENCY_UNLIMITED,plugin::InterfaceId("INumberGenerator")));
+}
+```
+
+Finally, you should handle the dependencies that will be given to your plugin by the Plugin Manager:
+
+```c++
+
+void GeneratorManagerPlugin::connectExtension(QSharedPointer<plugin::interfaces::IPluginInterface> iface)
+{
+    //cast away Tom!
+    QSharedPointer<plugin::interfaces::INumberGenerator> nbGen = qSharedPointerCast<plugin::interfaces::INumberGenerator>(iface);
+    generatorManager()->addNumberGenerator(nbGen);
+}
+```
+
+If you have more than one dependency, you should try to cast to all the required interfaces until you find the right one.
 
 There is a cardinality notion when it comes to defining dependencies. You can have a optional dependency (0..n), or a hard one (1..1), (2..3) etc.
 IT can also be unlimited, and in this case, the Plugin Manager will provide all the implementation of a given interface.
