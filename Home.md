@@ -40,14 +40,14 @@ _note: make sur than you interface id is unique across all interfaces_
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
 ```c++
-class INumberGenerator: public IPluginInterface
+class IGeneratorManager: public IPluginInterface
 {
 public:
-    virtual ~INumberGenerator() {}
-    virtual int number() = 0;
+    virtual ~IGeneratorManager() {}
+    virtual QWidget* widget() = 0;
     virtual InterfaceId id() const
     {
-        return InterfaceId("INumberGenerator");
+        return InterfaceId("IGeneratorManager");
     }
     virtual bool rttiMatch(const char *str) const
     {
@@ -56,6 +56,34 @@ public:
 };
 ```
 
+## Define your implementation
+Must inherit QObject along with your Interface.
+Do not forget the Q_OBJECT macro.
+The method `addNumberGenerator()` below will be called by the plugin to transmit the IPluginInterface given by the Plugin Manager.
+
+```C++
+class GeneratorManagerImpl: public QObject, public plugin::interfaces::IGeneratorManager
+{
+    Q_OBJECT
+public:
+    GeneratorManagerImpl();
+    ~GeneratorManagerImpl();
+    QWidget* widget();
+
+    void addNumberGenerator(QSharedPointer<plugin::interfaces::INumberGenerator> gen)
+    {
+        m_gens.append(gen);
+    }
+
+public slots:
+    void generateNumbers();
+
+private:
+    QWidget *m_root;
+    QTextEdit *m_textEdit;
+    QList< QSharedPointer< plugin::interfaces::INumberGenerator> > m_gens;
+};
+```
 
 ## Define your Plugin
 
