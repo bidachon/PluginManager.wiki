@@ -83,6 +83,8 @@ private:
 };
 ```
 
+note: this Class inherits QObject because it has slots. It is not mandatory. See UniverseAnswerGeneratorPlugin as an example. 
+
 ## Define your Plugin
 
 The Plugin itself must inherit IPluginLib.
