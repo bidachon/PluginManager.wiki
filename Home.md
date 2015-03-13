@@ -34,7 +34,9 @@ The list of plugin to be loaded is provided by a configuration file (.json file)
 
 ## Define your Interface
 
-Your interface must inherit from IPluginInterface and provide the following implementation for the id() and rttiMatch() method.
+Your interface must inherit IPluginInterface and provide an implementation for the id() and rttiMatch() method.
+_note: make sur than you interface id is unique across all interfaces_
+
 The use of the Qt Macro [Q_DECLARE_INTERFACE](http://doc.qt.io/qt-5/qtplugin.html#Q_DECLARE_INTERFACE) is required by [QPluginLoader](http://doc.qt.io/qt-5/qpluginloader.html) class, in charge of loading the dynamic library.
 
 <code snippet>
