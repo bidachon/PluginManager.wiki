@@ -28,6 +28,17 @@ Plug-ins generally provide some kind of service, feature or function. They often
 The Plugin Manager loads all plugins (shared libraries) and connect the Extensions with the Dependencies.
 The list of plugin to be loaded is provided by a configuration file (.json file)
 
+``` Json example
+{
+   "configuration": {
+      "description": "Demo application",
+      "author":"Nicolas Robert"
+   },
+   "plugins":["../../plugins/libUniverseAnswerGeneratorPlugin",
+              "../../plugins/libGeneratorManagerPlugin",
+              "../../plugins/libDummyGeneratorPlugin"]
+}```
+
 ![Plugin Manager class diagram](https://www.lucidchart.com/publicSegments/view/55030f99-7194-4b28-b211-636a0a00db37/image.png)
 
 # How To
